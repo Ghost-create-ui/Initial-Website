@@ -1,0 +1,14 @@
+CREATE TABLE temporary_applicant_accounts (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    username VARCHAR(100) NOT NULL UNIQUE,
+
+    password_hash VARCHAR(255) NOT NULL,
+
+    created_at DATETIME NOT NULL,
+
+    expires_at DATETIME NOT NULL,
+
+    status ENUM('Active', 'Expired')
+        DEFAULT 'Active'
+);

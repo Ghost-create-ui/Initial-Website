@@ -1,0 +1,25 @@
+CREATE TABLE final_results (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    student_number VARCHAR(50) NOT NULL UNIQUE,
+
+    candidate_number VARCHAR(100) NOT NULL UNIQUE,
+
+    names VARCHAR(150) NOT NULL,
+
+    surname VARCHAR(100) NOT NULL,
+
+    result_file VARCHAR(255) NOT NULL,
+
+    original_filename VARCHAR(255),
+
+    uploaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_result_student
+        FOREIGN KEY (student_number)
+        REFERENCES students(student_number)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+
+);

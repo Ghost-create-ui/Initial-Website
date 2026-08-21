@@ -1,0 +1,911 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Application</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5f9;
+        }
+
+        .header {
+            background: #003366;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        h2 {
+            color: #003366;
+            border-bottom: 2px solid #003366;
+            padding-bottom: 8px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 25px;
+            padding: 10px 0;
+        }
+
+        .radio-group label {
+            font-weight: normal;
+        }
+
+        .radio-group input {
+            width: auto;
+        }
+
+        .upload-box {
+            background: #f7f9fc;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .upload-box small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .results-table th,
+        .results-table td {
+            border: 1px solid #aaa;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .results-table th {
+            background: #003366;
+            color: white;
+        }
+
+        .results-table input,
+        .results-table select {
+            width: 100%;
+            padding: 8px;
+        }
+
+        .button {
+            border: none;
+            padding: 11px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .add-btn {
+            background: #198754;
+            color: white;
+            margin-top: 15px;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: #003366;
+            color: white;
+            font-size: 18px;
+            padding: 15px;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            background: #00509e;
+        }
+
+        .course-info {
+            background: #f7f9fc;
+            border-left: 4px solid #003366;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        @media(max-width: 700px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 95%;
+                padding: 15px;
+                overflow-x: auto;
+            }
+
+            .results-table {
+                min-width: 850px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>CHIREDZI INSTITUTE OF TECHNOLOGY</h1>
+    <p>Student Application Form</p>
+</div>
+
+<div class="container">
+
+    <form action="submit_application.php"
+          method="POST"
+          enctype="multipart/form-data"
+          onsubmit="return validateForm()">
+
+      <!-- =========================
+     1. PERSONAL DETAILS
+========================== -->
+
+<h2>1. Personal Details</h2>
+
+<div class="form-row">
+
+    <div class="form-group">
+        <label for="names">Name(s)</label>
+
+        <input type="text"
+               id="names"
+               name="names"
+               required>
+    </div>
+
+    <div class="form-group">
+        <label for="surname">Surname</label>
+
+        <input type="text"
+               id="surname"
+               name="surname"
+               required>
+    </div>
+
+</div>
+
+<!-- DATE OF BIRTH AND SEX -->
+
+<div class="form-row">
+
+    <div class="form-group">
+
+        <label for="dob">
+            Date of Birth
+        </label>
+
+        <input type="date"
+               id="dob"
+               name="dob"
+               required>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="sex">
+            Sex
+        </label>
+
+        <select id="sex"
+                name="sex"
+                required>
+
+            <option value="">
+                -- Select Sex --
+            </option>
+
+            <option value="Male">
+                Male
+            </option>
+
+            <option value="Female">
+                Female
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+<div class="form-row">
+
+    <div class="form-group">
+
+        <label for="contact">
+            Contact Number
+        </label>
+
+        <input type="tel"
+               id="contact"
+               name="contact"
+               placeholder="e.g. 0771234567"
+               required>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="nationality">
+            Nationality
+        </label>
+
+        <select id="nationality"
+                name="nationality"
+                required>
+
+            <option value="">
+                -- Select Nationality --
+            </option>
+
+            <option value="Zimbabwean">
+                Zimbabwean
+            </option>
+
+            <option value="Zambian">
+                Zambian
+            </option>
+
+            <option value="Mozambican">
+                Mozambican
+            </option>
+
+            <option value="South African">
+                South African
+            </option>
+
+            <option value="Malawian">
+                Malawian
+            </option>
+
+            <option value="Botswana">
+                Botswana
+            </option>
+
+            <option value="Other">
+                Other
+            </option>
+
+        </select>
+
+    </div>
+
+</div>
+
+<div class="form-group">
+
+    <label for="address">
+        Address
+    </label>
+
+    <textarea id="address"
+              name="address"
+              placeholder="Enter your full address"
+              required></textarea>
+
+</div>
+
+<div class="form-group">
+
+    <label>
+        Citizenship Status
+    </label>
+
+    <div class="radio-group">
+
+        <label>
+            <input type="radio"
+                   name="citizenship"
+                   value="Citizen"
+                   required>
+            Citizen
+        </label>
+
+        <label>
+            <input type="radio"
+                   name="citizenship"
+                   value="Foreigner">
+            Foreigner
+        </label>
+
+    </div>
+
+</div>
+
+
+        <!-- =========================
+             2. PROGRAMME SELECTION
+        ========================== -->
+
+        <h2>2. Programme Selection</h2>
+
+        <div class="course-info">
+            <strong>Important:</strong>
+            Select the course you wish to study and the appropriate
+            qualification level.
+        </div>
+
+        <div class="form-row">
+
+            <!-- COURSE -->
+
+            <div class="form-group">
+
+                <label for="course">
+                    Course
+                </label>
+
+                <select id="course"
+                        name="course"
+                        required>
+
+                    <option value="">
+                        -- Select Course --
+                    </option>
+
+                    <option value="Human Resource Management">
+                        1. Human Resource Management
+                    </option>
+
+                    <option value="Book Keeping">
+                        2. Book Keeping
+                    </option>
+
+                    <option value="Computer Programming">
+                        3. Computer Programming
+                    </option>
+
+                    <option value="Computer Operations & Packages ">
+                        4. Computer Operations & Packages 
+                    </option>
+
+                    <option value="Purchasing & Supply ">
+                        5. Purchasing & Supply 
+                    </option>
+
+                    <option value="Accountancy ">
+                        6. Accountancy 
+                    </option>
+
+                    <option value="Information Technology ">
+                        7. Information Technology 
+                    </option>
+
+                    <option value="Sales & Marketing ">
+                        8. Sales & Marketing 
+                    </option>
+
+                    <option value="Diesel Plant Fitting ">
+                        9. Diesel Plant Fitting 
+                    </option>
+
+                    <option value="Car Maintenance ">
+                        10. Car Maintenance 
+                    </option>
+
+                    <option value="Tractor Maintenance ">
+                        11. Tractor Maintenance 
+                    </option>
+
+                    <option value="Fabrication ">
+                        12. Fabrication 
+                    </option>
+
+                    <option value="Basic Welding ">
+                        13. Basic Welding 
+                    </option>
+
+                    <option value="Brick and Block Laying ">
+                        14. Brick and Block Laying 
+                    </option>
+
+                    <option value="Plumbing & Drain Laying ">
+                        15. Plumbing & Drain Laying 
+                    </option>
+
+                    <option value="Engineering Drawing ">
+                        16. Engineering Drawing 
+                    </option>
+
+                    <option value="Building Technology ">
+                        17. Building Technology 
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- LEVEL -->
+
+            <div class="form-group">
+
+                <label for="level">
+                    Level
+                </label>
+
+                <select id="level"
+                        name="level"
+                        required>
+
+                    <option value="">
+                        -- Select Level --
+                    </option>
+
+                    <option value="NFC">
+                        1. NFC
+                    </option>
+
+                    <option value="NC">
+                        2. NC
+                    </option>
+
+                    <option value="ND">
+                        3. ND
+                    </option>
+
+                    <option value="HND">
+                        4. HND
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- =========================
+             3. UPLOAD DOCUMENTS
+        ========================== -->
+
+        <h2>3. Upload Required Documents</h2>
+
+        <div class="upload-box">
+
+            <label for="national_id">
+                National ID
+            </label>
+
+            <input type="file"
+                   id="national_id"
+                   name="national_id"
+                   accept="application/pdf,.pdf"
+                   required>
+
+            <small>
+                PDF only. Maximum file size: 2 MB.
+            </small>
+
+        </div>
+
+
+        <div class="upload-box">
+
+            <label for="birth_certificate">
+                Birth Certificate
+            </label>
+
+            <input type="file"
+                   id="birth_certificate"
+                   name="birth_certificate"
+                   accept="application/pdf,.pdf"
+                   required>
+
+            <small>
+                PDF only. Maximum file size: 2 MB.
+            </small>
+
+        </div>
+
+
+        <div class="upload-box">
+
+            <label for="results_pdf">
+                Results / Academic Results
+            </label>
+
+            <input type="file"
+                   id="results_pdf"
+                   name="results_pdf"
+                   accept="application/pdf,.pdf"
+                   required>
+
+            <small>
+                PDF only. Maximum file size: 3 MB.
+            </small>
+
+        </div>
+
+
+        <!-- =========================
+             4. ACADEMIC RESULTS
+        ========================== -->
+
+        <h2>4. Academic Results</h2>
+
+        <p>
+            Enter your academic results below.
+        </p>
+
+        <table class="results-table"
+               id="resultsTable">
+
+            <thead>
+
+                <tr>
+                    <th>Year</th>
+                    <th>Subject</th>
+                    <th>Level</th>
+                    <th>Board</th>
+                    <th>Grade</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>
+                        <input type="number"
+                               name="year[]"
+                               min="1900"
+                               max="2100"
+                               required>
+                    </td>
+
+                    <td>
+                        <input type="text"
+                               name="subject[]"
+                               required>
+                    </td>
+
+                    <td>
+
+                        <select name="result_level[]"
+                                required>
+
+                            <option value="">
+                                Select
+                            </option>
+
+                            <option value="O'Level">
+                                O'Level
+                            </option>
+
+                            <option value="A'Level">
+                                A'Level
+                            </option>
+
+                        </select>
+
+                    </td>
+
+                    <td>
+
+                        <select name="board[]"
+                                required>
+
+                            <option value="">
+                                Select
+                            </option>
+
+                            <option value="ZIMSEC">
+                                ZIMSEC
+                            </option>
+
+                            <option value="Cambridge">
+                                Cambridge
+                            </option>
+
+                        </select>
+
+                    </td>
+
+                    <td>
+
+                        <input type="text"
+                               name="grade[]"
+                               placeholder="e.g. A"
+                               required>
+
+                    </td>
+
+                    <td>
+
+                        <button type="button"
+                                class="button remove-btn"
+                                onclick="removeRow(this)">
+                            Remove
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+
+        <button type="button"
+                class="button add-btn"
+                onclick="addRow()">
+
+            + Add Subject
+
+        </button>
+
+
+        <!-- =========================
+             SUBMIT
+        ========================== -->
+
+        <button type="submit"
+                class="button submit-btn">
+
+            SUBMIT APPLICATION
+
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+function addRow() {
+
+    const tableBody =
+        document.querySelector("#resultsTable tbody");
+
+    const row =
+        document.createElement("tr");
+
+    row.innerHTML = `
+
+        <td>
+            <input type="number"
+                   name="year[]"
+                   min="1900"
+                   max="2100"
+                   required>
+        </td>
+
+        <td>
+            <input type="text"
+                   name="subject[]"
+                   required>
+        </td>
+
+        <td>
+
+            <select name="result_level[]"
+                    required>
+
+                <option value="">
+                    Select
+                </option>
+
+                <option value="O'Level">
+                    O'Level
+                </option>
+
+                <option value="A'Level">
+                    A'Level
+                </option>
+
+            </select>
+
+        </td>
+
+        <td>
+
+            <select name="board[]"
+                    required>
+
+                <option value="">
+                    Select
+                </option>
+
+                <option value="ZIMSEC">
+                    ZIMSEC
+                </option>
+
+                <option value="Cambridge">
+                    Cambridge
+                </option>
+
+            </select>
+
+        </td>
+
+        <td>
+
+            <input type="text"
+                   name="grade[]"
+                   placeholder="e.g. A"
+                   required>
+
+        </td>
+
+        <td>
+
+            <button type="button"
+                    class="button remove-btn"
+                    onclick="removeRow(this)">
+
+                Remove
+
+            </button>
+
+        </td>
+
+    `;
+
+    tableBody.appendChild(row);
+}
+
+
+function removeRow(button) {
+
+    const rows =
+        document.querySelectorAll(
+            "#resultsTable tbody tr"
+        );
+
+    if (rows.length <= 1) {
+
+        alert(
+            "At least one subject must be entered."
+        );
+
+        return;
+    }
+
+    button.closest("tr").remove();
+}
+
+
+function validateFile(file, maxSizeMB) {
+
+    if (!file) {
+        return false;
+    }
+
+    const maxSize =
+        maxSizeMB * 1024 * 1024;
+
+    if (file.type !== "application/pdf") {
+
+        alert(
+            file.name +
+            " must be a PDF file."
+        );
+
+        return false;
+    }
+
+    if (file.size > maxSize) {
+
+        alert(
+            file.name +
+            " exceeds the maximum size of " +
+            maxSizeMB +
+            " MB."
+        );
+
+        return false;
+    }
+
+    return true;
+}
+
+
+function validateForm() {
+
+    const nationalID =
+        document.getElementById(
+            "national_id"
+        ).files[0];
+
+    const birthCertificate =
+        document.getElementById(
+            "birth_certificate"
+        ).files[0];
+
+    const results =
+        document.getElementById(
+            "results_pdf"
+        ).files[0];
+
+
+    if (!validateFile(nationalID, 2)) {
+        return false;
+    }
+
+    if (!validateFile(birthCertificate, 2)) {
+        return false;
+    }
+
+    if (!validateFile(results, 3)) {
+        return false;
+    }
+
+    return true;
+}
+
+</script>
+
+</body>
+</html>
+

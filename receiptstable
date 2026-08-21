@@ -1,0 +1,34 @@
+CREATE TABLE receipts (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    receipt_number VARCHAR(50) NOT NULL UNIQUE,
+
+    student_number VARCHAR(50) NOT NULL,
+
+    institution_name VARCHAR(200) NOT NULL
+        DEFAULT 'CHIREDZI INSTITUTE OF TECHNOLOGY',
+
+    amount DECIMAL(12,2) NOT NULL,
+
+    currency VARCHAR(10) NOT NULL,
+
+    payment_type VARCHAR(100) NOT NULL
+        DEFAULT 'School Fees',
+
+    transaction_reference VARCHAR(150) UNIQUE,
+
+    payment_phone VARCHAR(30),
+
+    payment_date DATETIME NOT NULL
+        DEFAULT CURRENT_TIMESTAMP,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_receipt_student
+        FOREIGN KEY (student_number)
+        REFERENCES students(student_number)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE
+
+);

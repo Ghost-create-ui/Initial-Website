@@ -1,0 +1,33 @@
+CREATE TABLE account_bills (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    student_number VARCHAR(50) NOT NULL,
+
+    bill_type VARCHAR(50) NOT NULL,
+
+    description VARCHAR(255) NOT NULL,
+
+    amount DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+
+    level VARCHAR(50),
+
+    course VARCHAR(150),
+
+    billing_group_id VARCHAR(100),
+
+    billing_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    status ENUM('Active','Reversed') NOT NULL DEFAULT 'Active',
+
+    reversed_date DATETIME NULL,
+
+    INDEX(student_number),
+
+    INDEX(billing_group_id),
+
+    INDEX(billing_date),
+
+    INDEX(status)
+
+);

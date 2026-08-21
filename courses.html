@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Institute Programmes</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f2f4f7;
+            color: #222;
+        }
+
+        /* Institute Header */
+        header {
+            background: #123b63;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* Main Content */
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 40px auto;
+        }
+
+        .cards {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* Cards */
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            border-left: 6px solid #123b63;
+            transition: 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(0,0,0,0.18);
+        }
+
+        /* Main Heading */
+        .card-heading {
+            width: 35%;
+            display: flex;
+            align-items: center;
+            min-height: 100px;
+        }
+
+        .card-heading h2 {
+            color: #123b63;
+            font-size: 25px;
+        }
+
+        /* Programmes on Right */
+        .programmes {
+            width: 65%;
+            border-left: 1px solid #ddd;
+            padding-left: 30px;
+        }
+
+        .programmes ol {
+            padding-left: 25px;
+        }
+
+        .programmes li {
+            margin-bottom: 9px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 700px) {
+            .card {
+                flex-direction: column;
+            }
+
+            .card-heading,
+            .programmes {
+                width: 100%;
+            }
+
+            .programmes {
+                border-left: none;
+                border-top: 1px solid #ddd;
+                padding-left: 0;
+                padding-top: 20px;
+            }
+
+            .card-heading {
+                min-height: auto;
+            }
+
+            header h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Institute Name -->
+    <header>
+        <h1>CHIREDZI INSTITUTE OF TECHNOLOGY</h1>
+    </header>
+
+    <main class="container">
+
+        <div class="cards">
+
+            <!-- COMMERCIALS -->
+            <div class="card">
+
+                <div class="card-heading">
+                    <h2>COMMERCE</h2>
+                </div>
+
+                <div class="programmes">
+                    <ol>
+                        <li>Human Resource Management (NFC & NC)</li>
+                        <li>Book Keeping (NFC)</li>
+                        <li>Computer Programming (NFC)</li>
+                        <li>Computer Operations &amp; Packages (NC)</li>
+                        <li>Purchasing &amp; Supply (NC)</li>
+                        <li>Accountancy (NC)</li>
+                        <li>Information Technology (NC)</li>
+                        <li>Sales &amp; Marketing (NC)</li>
+                    </ol>
+                </div>
+
+            </div>
+
+            <!-- AUTOMOTIVE ENGINEERING -->
+            <div class="card">
+
+                <div class="card-heading">
+                    <h2>AUTOMOTIVE ENGINEERING</h2>
+                </div>
+
+                <div class="programmes">
+                    <ol>
+                        <li>Diesel Plant Fitting (NFC & NC)</li>
+                        <li>Car Maintenance (NFC & NC)</li>
+                        <li>Tractor Maintenance (NFC & NC)</li>
+                    </ol>
+                </div>
+
+            </div>
+
+             <!-- MECHANICAL ENGINEERING -->
+            <div class="card">
+
+                <div class="card-heading">
+                    <h2>MECHANICAL ENGINEERING</h2>
+                </div>
+
+                <div class="programmes">
+                    <ol>
+                        <li>Fabrication (NC)</li>
+                        <li>Basic Welding (NFC)</li>
+                       
+                    </ol>
+                </div>
+
+            </div>
+
+
+            <!-- CIVIL ENGINEERING -->
+            <div class="card">
+
+                <div class="card-heading">
+                    <h2>CIVIL ENGINEERING</h2>
+                </div>
+
+                <div class="programmes">
+                    <ol>
+                        <li>Brick and Block Laying (NFC)</li>
+                        <li>Plumbing &amp; Drain Laying (NFC & NC)</li>
+                        <li>Engineering Drawing (NFC & NC)</li>
+                        <li>Building Technology (NC)</li>
+                    </ol>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+

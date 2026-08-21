@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chiredzi Institute of Technology</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        /* =========================
+           HEADER
+        ========================== */
+
+        header {
+            background: #003366;
+            color: white;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px 120px 20px 20px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .school-name {
+            text-align: center;
+        }
+
+        .school-name h1 {
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        .school-name p {
+            margin-top: 8px;
+            font-size: 15px;
+        }
+
+        /* LOGO AT FAR RIGHT */
+
+        .logo {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            width: 90px;
+            height: 90px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            object-fit: contain;
+            border: 3px solid white;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================== */
+
+        nav {
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #003366;
+            font-weight: bold;
+            padding: 12px 30px;
+            margin: 0 5px;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            background: #003366;
+            color: white;
+        }
+
+        /* =========================
+           MAIN CONTENT
+        ========================== */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome h2 {
+            color: #003366;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #555;
+        }
+
+        /* =========================
+           OPTION CARDS
+        ========================== */
+
+        .options {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 35px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #003366;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card a {
+            display: inline-block;
+            text-decoration: none;
+            background: #003366;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .card a:hover {
+            background: #0055a5;
+        }
+
+        /* =========================
+           FOOTER
+        ========================== */
+
+        footer {
+            margin-top: 60px;
+            background: #003366;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* =========================
+           MOBILE RESPONSIVENESS
+        ========================== */
+
+        @media (max-width: 900px) {
+
+            .options {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .school-name h1 {
+                font-size: 25px;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            header {
+                min-height: 150px;
+                padding: 20px;
+                flex-direction: column;
+            }
+
+            .school-name h1 {
+                font-size: 22px;
+            }
+
+            .logo {
+                position: static;
+                margin-top: 15px;
+                width: 70px;
+                height: 70px;
+            }
+
+            nav {
+                flex-direction: column;
+            }
+
+            nav a {
+                width: 90%;
+                text-align: center;
+                margin: 4px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SCHOOL HEADER
+    ========================== -->
+
+    <header>
+
+        <div class="school-name">
+
+            <h1>CHIREDZI INSTITUTE OF TECHNOLOGY</h1>
+
+            <p>Official Information and Resource Portal</p>
+
+        </div>
+
+        <!-- Replace logo.png with your actual logo -->
+        <img src="logo.png"
+             alt="Chiredzi Institute of Technology Logo"
+             class="logo">
+
+    </header>
+
+
+    <!-- =========================
+         NAVIGATION MENU
+    ========================== -->
+
+    <nav>
+
+        <a href="publish_article.php">Publish</a>
+
+        <a href="view_application.php">Applications</a>
+
+        <a href="forms.html">Forms</a>
+
+        <a href="libraries.html">Libraries</a>
+
+    </nav>
+
+
+    <!-- =========================
+         MAIN CONTENT
+    ========================== -->
+
+    <main class="container">
+
+        <div class="welcome">
+
+            <h2>Welcome to Chiredzi Institute of Technology</h2>
+
+            <p>
+                Select an option below to access the required service.
+            </p>
+
+        </div>
+
+
+        <div class="options">
+
+            <!-- PUBLISH -->
+
+            <div class="card">
+
+                <div class="icon">📝</div>
+
+                <h3>Publish</h3>
+
+                <p>
+                    Publish announcements, articles,
+                    documents, pictures and other information.
+                </p>
+
+                <a href="publish_article.php">
+                    Open
+                </a>
+
+            </div>
+
+
+            <!-- APPLICATIONS -->
+
+            <div class="card">
+
+                <div class="icon">📋</div>
+
+                <h3>Applications</h3>
+
+                <p>
+                    Access and submit applications
+                    for programmes and other services.
+                </p>
+
+                <a href="view_application.php">
+                    Open
+                </a>
+
+            </div>
+
+
+            <!-- FORMS -->
+
+            <div class="card">
+
+                <div class="icon">📄</div>
+
+                <h3>Forms</h3>
+
+                <p>
+                    View, download and complete
+                    institutional forms and documents.
+                </p>
+
+                <a href="forms.html">
+                    Open
+                </a>
+
+            </div>
+
+
+            <!-- LIBRARIES -->
+
+            <div class="card">
+
+                <div class="icon">📚</div>
+
+                <h3>Libraries</h3>
+
+                <p>
+                    Access library resources,
+                    publications and learning materials.
+                </p>
+
+                <a href="libraries.html">
+                    Open
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+    ========================== -->
+
+    <footer>
+
+        <p>
+            &copy; 2026 CHIREDZI INSTITUTE OF TECHNOLOGY
+        </p>
+
+        <p>
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

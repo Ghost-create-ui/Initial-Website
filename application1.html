@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Chiredzi Institution</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            font-family: Arial, Helvetica, sans-serif;
+
+            min-height: 100vh;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #003366,
+                    #0066a1
+                );
+
+            display: flex;
+
+            flex-direction: column;
+
+            color: #222;
+
+        }
+
+
+        /* ==============================
+           HEADER
+        =============================== */
+
+        header {
+
+            background: white;
+
+            padding: 20px 40px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+
+            box-shadow:
+                0 3px 10px
+                rgba(0,0,0,0.2);
+
+        }
+
+
+        .school-name {
+
+            text-align: center;
+
+        }
+
+
+        .school-name h1 {
+
+            color: #003366;
+
+            font-size: 32px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .school-name p {
+
+            color: #666;
+
+            margin-top: 6px;
+
+            font-size: 14px;
+
+        }
+
+
+        /* ==============================
+           LOGO
+        =============================== */
+
+        .logo {
+
+            position: absolute;
+
+            right: 30px;
+
+            width: 75px;
+
+            height: 75px;
+
+            object-fit: contain;
+
+            border-radius: 50%;
+
+        }
+
+
+        /* ==============================
+           MAIN
+        =============================== */
+
+        main {
+
+            flex: 1;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 40px 20px;
+
+        }
+
+
+        .container {
+
+            width: 100%;
+
+            max-width: 900px;
+
+            text-align: center;
+
+        }
+
+
+        .welcome {
+
+            color: white;
+
+            margin-bottom: 40px;
+
+        }
+
+
+        .welcome h2 {
+
+            font-size: 32px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .welcome p {
+
+            font-size: 17px;
+
+            opacity: 0.9;
+
+        }
+
+
+        /* ==============================
+           OPTIONS
+        =============================== */
+
+        .options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 30px;
+
+        }
+
+
+        .option-card {
+
+            background: white;
+
+            border-radius: 12px;
+
+            padding: 45px 30px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.2);
+
+            transition:
+                transform 0.3s,
+                box-shadow 0.3s;
+
+        }
+
+
+        .option-card:hover {
+
+            transform:
+                translateY(-8px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,0.3);
+
+        }
+
+
+        .icon {
+
+            font-size: 55px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .option-card h3 {
+
+            color: #003366;
+
+            font-size: 25px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .option-card p {
+
+            color: #666;
+
+            line-height: 1.6;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .option-card a {
+
+            display: inline-block;
+
+            background: #003366;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 13px 30px;
+
+            border-radius: 6px;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+        }
+
+
+        .option-card a:hover {
+
+            background: #0055a5;
+
+        }
+
+
+        /* ==============================
+           FOOTER
+        =============================== */
+
+        footer {
+
+            background: rgba(0,0,0,0.3);
+
+            color: white;
+
+            text-align: center;
+
+            padding: 18px;
+
+            font-size: 14px;
+
+        }
+
+
+        /* ==============================
+           MOBILE
+        =============================== */
+
+        @media (max-width: 650px) {
+
+            header {
+
+                padding:
+                    20px 100px 20px 20px;
+
+            }
+
+
+            .school-name h1 {
+
+                font-size: 22px;
+
+            }
+
+
+            .logo {
+
+                right: 15px;
+
+                width: 65px;
+
+                height: 65px;
+
+            }
+
+
+            .welcome h2 {
+
+                font-size: 25px;
+
+            }
+
+
+            .options {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .option-card {
+
+                padding: 35px 20px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ==============================
+         HEADER
+    =============================== -->
+
+    <header>
+
+        <div class="school-name">
+
+            <h1>
+                CHIREDZI INSTITUTION
+            </h1>
+
+            <p>
+                Applicants Portal
+            </p>
+
+        </div>
+
+
+        <!-- Replace logo.png with your actual logo -->
+
+        <img
+            src="/wallpapers/logo.jpeg"
+            alt="Chiredzi Institution Logo"
+            class="logo"
+        >
+
+    </header>
+
+
+    <!-- ==============================
+         MAIN CONTENT
+    =============================== -->
+
+    <main>
+
+        <div class="container">
+
+
+            <div class="welcome">
+
+                <h2>
+                    Welcome
+                </h2>
+
+                <p>
+                    Select an option below to continue.
+                </p>
+
+            </div>
+
+
+            <div class="options">
+
+
+                <!-- ==========================
+                     APPLY NOW
+                =========================== -->
+
+                <div class="option-card">
+
+                    <div class="icon">
+                        📝
+                    </div>
+
+                    <h3>
+                        Apply Now
+                    </h3>
+
+                    <p>
+                        Start your application to
+                        Chiredzi Institution.
+                    </p>
+
+                    <a href="applications.html">
+                        APPLY NOW
+                    </a>
+
+                </div>
+
+
+                <!-- ==========================
+                     DASHBOARD
+                =========================== -->
+
+                <div class="option-card">
+
+                    <div class="icon">
+                        📊
+                    </div>
+
+                    <h3>
+                        Dashboard
+                    </h3>
+
+                    <p>
+                        Access your application
+                        dashboard and view your
+                        application status.
+                    </p>
+
+                 <a href="dashboard.php">
+                        DASHBOARD
+                    </a>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ==============================
+         FOOTER
+    =============================== -->
+
+    <footer>
+
+        &copy; 2026 CHIREDZI INSTITUTION.
+        All Rights Reserved.
+
+    </footer>
+
+
+</body>
+
+</html>

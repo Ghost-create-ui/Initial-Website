@@ -1,0 +1,45 @@
+CREATE TABLE applications (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    applicant_id INT NOT NULL UNIQUE,
+
+    names VARCHAR(150) NOT NULL,
+
+    surname VARCHAR(100) NOT NULL,
+
+    sex VARCHAR(20) NOT NULL,
+
+    contact VARCHAR(30) NOT NULL,
+
+    address TEXT NOT NULL,
+
+    nationality VARCHAR(100) NOT NULL,
+
+    citizenship VARCHAR(30) NOT NULL,
+
+    national_id VARCHAR(255) NOT NULL,
+
+    birth_certificate VARCHAR(255) NOT NULL,
+
+    results_pdf VARCHAR(255) NOT NULL,
+
+    status ENUM(
+        'Pending',
+        'Approved',
+        'Rejected'
+    ) DEFAULT 'Pending',
+
+    application_date TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_applications_applicant
+
+        FOREIGN KEY (applicant_id)
+
+        REFERENCES temporary_applicant_accounts(id)
+
+        ON UPDATE CASCADE
+
+        ON DELETE CASCADE
+);

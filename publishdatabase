@@ -1,0 +1,16 @@
+CREATE DATABASE institute_articles;
+
+USE institute_articles;
+
+CREATE TABLE articles (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    content LONGTEXT NOT NULL,
+    start_date DATETIME NOT NULL,
+    end_date DATETIME NOT NULL,
+    pdf1 VARCHAR(255) DEFAULT NULL,
+    pdf2 VARCHAR(255) DEFAULT NULL,
+    pdf3 VARCHAR(255) DEFAULT NULL,
+    pictures TEXT DEFAULT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

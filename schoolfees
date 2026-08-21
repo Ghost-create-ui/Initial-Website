@@ -1,0 +1,48 @@
+CREATE TABLE school_fees (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    student_number VARCHAR(50) NOT NULL,
+
+    academic_year VARCHAR(20) NOT NULL,
+
+    total_fees DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+
+    amount_paid DECIMAL(12,2) NOT NULL DEFAULT 0.00,
+
+    fees_balance DECIMAL(12,2)
+        GENERATED ALWAYS AS (total_fees - amount_paid) STORED,
+
+    currency VARCHAR(10) NOT NULL DEFAULT 'USD',
+
+    payment_status ENUM(
+        'Unpaid',
+        'Partially Paid',
+        'Paid'
+    ) GENERATED ALWAYS AS (
+        CASE
+            WHEN amount_paid = 0 THEN 'Unpaid'
+            WHEN amount_paid < total_fees THEN 'Partially Paid'
+            ELSE 'Paid'
+        END
+    ) STORED,
+
+    last_payment_date DATETIME NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_school_fees_student
+        FOREIGN KEY (student_number)
+        REFERENCES students(student_number)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+
+    UNIQUE KEY unique_student_year (
+        student_number,
+        academic_year
+    )
+
+);

@@ -1,0 +1,134 @@
+```sql
+CREATE DATABASE IF NOT EXISTS chiredzi_institute;
+
+USE chiredzi_institute;
+
+
+-- ==========================================
+-- APPLICATIONS TABLE
+-- ==========================================
+
+CREATE TABLE applications (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    names VARCHAR(150) NOT NULL,
+
+    surname VARCHAR(100) NOT NULL,
+
+    sex VARCHAR(20) NOT NULL,
+
+    contact VARCHAR(30) NOT NULL,
+
+    address TEXT NOT NULL,
+
+    nationality VARCHAR(100) NOT NULL,
+
+    citizenship VARCHAR(30) NOT NULL,
+
+    national_id VARCHAR(255) NOT NULL,
+
+    birth_certificate VARCHAR(255) NOT NULL,
+
+    results_pdf VARCHAR(255) NOT NULL,
+
+    status ENUM(
+        'Pending',
+        'Approved',
+        'Rejected'
+    ) DEFAULT 'Pending',
+
+    application_date TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP
+
+);
+
+
+-- ==========================================
+-- APPLICATION RESULTS TABLE
+-- ==========================================
+
+CREATE TABLE application_results (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    application_id INT NOT NULL,
+
+    year INT NOT NULL,
+
+    subject VARCHAR(150) NOT NULL,
+
+    level VARCHAR(30) NOT NULL,
+
+    board VARCHAR(50) NOT NULL,
+
+    grade VARCHAR(20) NOT NULL,
+
+    FOREIGN KEY (application_id)
+        REFERENCES applications(id)
+        ON DELETE CASCADE
+
+);
+
+
+-- ==========================================
+-- STUDENTS TABLE
+-- ==========================================
+
+CREATE TABLE students (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    application_id INT UNIQUE,
+
+    student_number VARCHAR(50) UNIQUE,
+
+    names VARCHAR(150) NOT NULL,
+
+    surname VARCHAR(100) NOT NULL,
+
+    sex VARCHAR(20),
+
+    contact VARCHAR(30),
+
+    address TEXT,
+
+    nationality VARCHAR(100),
+
+    citizenship VARCHAR(30),
+
+    date_admitted TIMESTAMP
+        DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (application_id)
+        REFERENCES applications(id)
+
+);
+
+
+-- ==========================================
+-- STUDENT RESULTS TABLE
+-- ==========================================
+
+CREATE TABLE student_results (
+
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    student_id INT NOT NULL,
+
+    year INT NOT NULL,
+
+    subject VARCHAR(150) NOT NULL,
+
+    level VARCHAR(30) NOT NULL,
+
+    board VARCHAR(50) NOT NULL,
+
+    grade VARCHAR(20) NOT NULL,
+
+    FOREIGN KEY (student_id)
+        REFERENCES students(id)
+        ON DELETE CASCADE
+
+);
+```

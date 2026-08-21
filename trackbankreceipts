@@ -1,0 +1,31 @@
+CREATE TABLE bank_transactions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+
+    bank_transaction_id VARCHAR(150) NOT NULL UNIQUE,
+
+    student_number VARCHAR(50),
+
+    transaction_reference VARCHAR(150),
+
+    narration TEXT,
+
+    amount DECIMAL(12,2) NOT NULL,
+
+    currency VARCHAR(10) NOT NULL,
+
+    transaction_type VARCHAR(30),
+
+    transaction_date DATETIME NOT NULL,
+
+    processed TINYINT(1) NOT NULL DEFAULT 0,
+
+    receipt_number VARCHAR(50),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_bank_transaction_student
+        FOREIGN KEY (student_number)
+        REFERENCES students(student_number)
+        ON UPDATE CASCADE
+        ON DELETE SET NULL
+);
